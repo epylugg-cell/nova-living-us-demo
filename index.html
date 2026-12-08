@@ -47,14 +47,14 @@ header{background:rgba(247,244,238,.92);backdrop-filter:blur(12px);-webkit-backd
 .nav-links{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:14px}
 .nav-links a{color:var(--muted);transition:color .15s}.nav-links a:hover{color:var(--text)}
 .nav .btn{margin-left:6px}
-.menu-wrap{position:relative}
+.menu-wrap{position:relative;display:none}
 .dots{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:20px;line-height:1;letter-spacing:1px;transition:background .15s}
 .dots:hover{background:var(--surface-2)}
 .dropdown{position:absolute;right:0;top:54px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-width:220px;padding:8px;display:none;z-index:60}
 .dropdown.open{display:block}
 .dropdown a{display:block;padding:11px 14px;border-radius:9px;font-weight:500;font-size:14.5px;color:var(--text)}
 .dropdown a:hover{background:var(--surface-2)}
-@media(max-width:820px){.nav-links{display:none}.nav .btn{display:none}}
+@media(max-width:820px){.nav-links{display:none}.nav .btn{display:none}.menu-wrap{display:block}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;
@@ -425,6 +425,10 @@ footer .legal{border-top:1px solid #26322a;padding-top:22px;display:flex;justify
       </div>
 
     </div>
+
+    <div style="text-align:center;margin-top:26px">
+      <button id="more" class="btn" type="button" style="display:none"><span>Show more</span> ▾</button>
+    </div>
   </div>
 </section>
 
@@ -568,7 +572,10 @@ footer .legal{border-top:1px solid #26322a;padding-top:22px;display:flex;justify
   var grid = document.getElementById('grid');
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
   var countEl = document.getElementById('count');
+  var moreBtn = document.getElementById('more');
   var state = { rooms: 'all', city: 'all', sort: 'featured' };
+  var SHOWN = 5;
+  var expanded = false;
 
   function apply() {
     var visible = cards.filter(function (c) {
@@ -579,16 +586,29 @@ footer .legal{border-top:1px solid #26322a;padding-top:22px;display:flex;justify
     if (state.sort === 'low') visible.sort(function (a, b) { return +a.dataset.price - +b.dataset.price; });
     if (state.sort === 'high') visible.sort(function (a, b) { return +b.dataset.price - +a.dataset.price; });
     cards.forEach(function (c) { c.style.display = 'none'; });
-    visible.forEach(function (c) { grid.appendChild(c); c.style.display = ''; });
+    visible.forEach(function (c) { grid.appendChild(c); });
+    var limit = expanded ? visible.length : Math.min(SHOWN, visible.length);
+    for (var i = 0; i < limit; i++) visible[i].style.display = '';
+    var remaining = visible.length - limit;
+    if (moreBtn) {
+      if (remaining > 0) {
+        moreBtn.style.display = 'inline-flex';
+        moreBtn.querySelector('span').textContent = 'Show ' + remaining + ' more';
+      } else {
+        moreBtn.style.display = 'none';
+      }
+    }
     countEl.textContent = visible.length + (visible.length === 1 ? ' apartment' : ' apartments') + ' available';
   }
+
+  function reset() { expanded = false; apply(); }
 
   document.querySelectorAll('.chip[data-rooms]').forEach(function (ch) {
     ch.addEventListener('click', function () {
       document.querySelectorAll('.chip[data-rooms]').forEach(function (x) { x.classList.remove('active'); });
       ch.classList.add('active');
       state.rooms = ch.dataset.rooms;
-      apply();
+      reset();
     });
   });
   document.querySelectorAll('.chip[data-city]').forEach(function (ch) {
@@ -596,13 +616,16 @@ footer .legal{border-top:1px solid #26322a;padding-top:22px;display:flex;justify
       document.querySelectorAll('.chip[data-city]').forEach(function (x) { x.classList.remove('active'); });
       ch.classList.add('active');
       state.city = ch.dataset.city;
-      apply();
+      reset();
     });
   });
   document.getElementById('sort').addEventListener('change', function (e) {
     state.sort = e.target.value;
-    apply();
+    reset();
   });
+  if (moreBtn) {
+    moreBtn.addEventListener('click', function () { expanded = true; apply(); });
+  }
   apply();
 })();
 </script>
