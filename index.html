@@ -47,7 +47,14 @@ header{background:rgba(247,244,238,.92);backdrop-filter:blur(12px);-webkit-backd
 .nav-links{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:14px}
 .nav-links a{color:var(--muted);transition:color .15s}.nav-links a:hover{color:var(--text)}
 .nav .btn{margin-left:6px}
-@media(max-width:820px){.nav-links{display:none}}
+.menu-wrap{position:relative}
+.dots{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:20px;line-height:1;letter-spacing:1px;transition:background .15s}
+.dots:hover{background:var(--surface-2)}
+.dropdown{position:absolute;right:0;top:54px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-width:220px;padding:8px;display:none;z-index:60}
+.dropdown.open{display:block}
+.dropdown a{display:block;padding:11px 14px;border-radius:9px;font-weight:500;font-size:14.5px;color:var(--text)}
+.dropdown a:hover{background:var(--surface-2)}
+@media(max-width:820px){.nav-links{display:none}.nav .btn{display:none}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;
@@ -186,6 +193,7 @@ header{background:rgba(247,244,238,.92);backdrop-filter:blur(12px);-webkit-backd
 .faq-item button .plus{font-size:20px;color:var(--green);transition:transform .2s;flex-shrink:0}
 .faq-item.open button .plus{transform:rotate(45deg)}
 .faq-item .ans{max-height:0;overflow:hidden;transition:max-height .28s ease}
+.faq-item.open .ans{max-height:420px}
 .faq-item .ans p{padding:0 22px 18px;margin:0;color:var(--muted);font-size:14.5px}
 
 /* final cta */
@@ -224,6 +232,16 @@ footer .legal{border-top:1px solid #26322a;padding-top:22px;display:flex;justify
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn" href="#apartments">Find your home</a>
+    <div class="menu-wrap">
+      <button class="dots" type="button" aria-label="Menu">⋯</button>
+      <div class="dropdown" id="menu">
+        <a href="#apartments">Apartments</a>
+        <a href="#how">How it works</a>
+        <a href="#owners">For owners</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -586,6 +604,17 @@ footer .legal{border-top:1px solid #26322a;padding-top:22px;display:flex;justify
     apply();
   });
   apply();
+})();
+</script>
+<script>
+(function () {
+  var btn = document.querySelector('.dots');
+  var menu = document.getElementById('menu');
+  if (btn && menu) {
+    btn.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('open'); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.classList.remove('open'); });
+    document.addEventListener('click', function () { menu.classList.remove('open'); });
+  }
 })();
 </script>
 </body>
