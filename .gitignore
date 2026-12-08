@@ -1,0 +1,9 @@
+node_modules/
+src/
+assets/
+build.js
+verify.js
+build-result.json
+*.log
+*.png
+.DS_Store
