@@ -48,7 +48,8 @@ header{background:rgba(247,244,238,.92);backdrop-filter:blur(12px);-webkit-backd
 .nav-links a{color:var(--muted);transition:color .15s}.nav-links a:hover{color:var(--text)}
 .nav .btn{margin-left:6px}
 .menu-wrap{position:relative;display:none}
-.dots{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:20px;line-height:1;letter-spacing:1px;transition:background .15s}
+.dots{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);transition:background .15s}
+.dots .bar{display:block;width:18px;height:2px;background:currentColor;border-radius:2px}
 .dots:hover{background:var(--surface-2)}
 .dropdown{position:absolute;right:0;top:54px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-width:220px;padding:8px;display:none;z-index:60}
 .dropdown.open{display:block}
@@ -233,7 +234,7 @@ footer .legal{border-top:1px solid #26322a;padding-top:22px;display:flex;justify
     </nav>
     <a class="btn" href="#apartments">Find your home</a>
     <div class="menu-wrap">
-      <button class="dots" type="button" aria-label="Menu">⋯</button>
+      <button class="dots" type="button" aria-label="Menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
       <div class="dropdown" id="menu">
         <a href="#apartments">Apartments</a>
         <a href="#how">How it works</a>
